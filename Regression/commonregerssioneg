@@ -1,0 +1,47 @@
+from sklearn.linear_model import (
+    LinearRegression,
+    Ridge,
+    Lasso,
+    ElasticNet,
+    PoissonRegressor,
+    QuantileRegressor
+)
+
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.pipeline import make_pipeline
+
+# Dataset
+X = [[1], [2], [3], [4], [5], [6], [7], [8]]
+y = [10, 20, 30, 40, 50, 60, 70, 80]
+
+# Create regression models
+models = {
+    "Linear Regression": LinearRegression(),
+
+    "Ridge Regression": Ridge(alpha=1.0),
+
+    "Lasso Regression": Lasso(alpha=0.1),
+
+    "Elastic Net": ElasticNet(alpha=0.1),
+
+    "Polynomial Regression": make_pipeline(
+        PolynomialFeatures(degree=2),
+        LinearRegression()
+    ),
+
+    "Poisson Regression": PoissonRegressor(),
+
+    "Quantile Regression": QuantileRegressor(
+        quantile=0.5,
+        alpha=0
+    )
+}
+
+# Train and predict
+for name, model in models.items():
+
+    model.fit(X, y)
+
+    prediction = model.predict([[9]])
+
+    print(name, ":", round(prediction[0], 2))
